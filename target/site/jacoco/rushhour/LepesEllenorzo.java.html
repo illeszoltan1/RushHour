@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="hu"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LepesEllenorzo.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">csuszopuzzle</a> &gt; <a href="index.source.html" class="el_package">rushhour</a> &gt; <span class="el_source">LepesEllenorzo.java</span></div><h1>LepesEllenorzo.java</h1><pre class="source lang-java linenums">package rushhour;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+public class LepesEllenorzo {
+    private final JatekTabla board;
+    private final Random random;
+
+<span class="fc" id="L11">    public LepesEllenorzo(JatekTabla board) { this(board, new Random()); }</span>
+
+<span class="fc" id="L13">    public LepesEllenorzo(JatekTabla board, Random random) {</span>
+<span class="fc" id="L14">        this.board = board;</span>
+<span class="fc" id="L15">        this.random = random;</span>
+<span class="fc" id="L16">    }</span>
+
+<span class="fc" id="L18">    public JatekTabla getJatekTabla() { return board; }</span>
+
+    public boolean isEmpty(int row, int col, Auto moving) {
+<span class="fc bfc" id="L21" title="All 8 branches covered.">        if (row &lt; 0 || row &gt;= board.getRows() || col &lt; 0 || col &gt;= board.getCols()) return false;</span>
+<span class="fc bfc" id="L22" title="All 2 branches covered.">        for (Auto vehicle : board.getAutos()) {</span>
+<span class="fc bfc" id="L23" title="All 2 branches covered.">            if (vehicle == moving) continue;</span>
+<span class="fc bfc" id="L24" title="All 2 branches covered.">            for (int i = 0; i &lt; vehicle.getLength(); i++) {</span>
+<span class="fc" id="L25">                int r = vehicle.getRow();</span>
+<span class="fc" id="L26">                int c = vehicle.getCol();</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">                if (vehicle.isHorizontal()) {</span>
+<span class="fc" id="L28">                    c += i;</span>
+                } else {
+<span class="fc" id="L30">                    r += i;</span>
+                }
+<span class="fc bfc" id="L32" title="All 4 branches covered.">                if (r == row &amp;&amp; c == col) return false;</span>
+            }
+<span class="fc" id="L34">        }</span>
+<span class="fc" id="L35">        return true;</span>
+    }
+
+    public boolean move(Auto vehicle, int steps) {
+<span class="fc bfc" id="L39" title="All 4 branches covered.">        if (vehicle == null || steps == 0) return false;</span>
+<span class="fc" id="L40">        int direction = 1;</span>
+<span class="fc bfc" id="L41" title="All 2 branches covered.">        if (steps &lt; 0) direction = -1;</span>
+<span class="fc" id="L42">        int originalRow = vehicle.getRow();</span>
+<span class="fc" id="L43">        int originalCol = vehicle.getCol();</span>
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        for (int i = 0; i &lt; Math.abs(steps); i++) {</span>
+<span class="fc" id="L45">            int nextRow = vehicle.getRow();</span>
+<span class="fc" id="L46">            int nextCol = vehicle.getCol();</span>
+<span class="fc bfc" id="L47" title="All 2 branches covered.">            if (vehicle.isHorizontal()) {</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">                if (direction &gt; 0) nextCol += vehicle.getLength();</span>
+<span class="fc" id="L49">                else nextCol--;</span>
+            } else {
+<span class="fc bfc" id="L51" title="All 2 branches covered.">                if (direction &gt; 0) nextRow += vehicle.getLength();</span>
+<span class="fc" id="L52">                else nextRow--;</span>
+            }
+
+<span class="pc bpc" id="L55" title="1 of 4 branches missed.">            boolean leavingA = vehicle.getId().equals(&quot;A&quot;) &amp;&amp; vehicle.isHorizontal()</span>
+<span class="pc bpc" id="L56" title="1 of 6 branches missed.">                    &amp;&amp; vehicle.getRow() == 2 &amp;&amp; direction &gt; 0 &amp;&amp; nextCol &gt;= board.getCols();</span>
+<span class="pc bpc" id="L57" title="1 of 4 branches missed.">            boolean leavingB = vehicle.getId().equals(&quot;B&quot;) &amp;&amp; vehicle.isHorizontal()</span>
+<span class="pc bpc" id="L58" title="1 of 6 branches missed.">                    &amp;&amp; vehicle.getRow() == 3 &amp;&amp; direction &lt; 0 &amp;&amp; nextCol &lt; 0;</span>
+<span class="fc bfc" id="L59" title="All 4 branches covered.">            if (leavingA || leavingB) {</span>
+<span class="fc" id="L60">                vehicle.move(direction);</span>
+<span class="fc" id="L61">                continue;</span>
+            }
+<span class="fc bfc" id="L63" title="All 2 branches covered.">            if (!isEmpty(nextRow, nextCol, vehicle)) {</span>
+<span class="fc" id="L64">                vehicle.setRow(originalRow);</span>
+<span class="fc" id="L65">                vehicle.setCol(originalCol);</span>
+<span class="fc" id="L66">                return false;</span>
+            }
+<span class="fc" id="L68">            vehicle.move(direction);</span>
+        }
+<span class="fc" id="L70">        return true;</span>
+    }
+
+    public boolean isWin(String id) {
+<span class="fc" id="L74">        Auto vehicle = board.findAuto(id);</span>
+<span class="fc bfc" id="L75" title="All 4 branches covered.">        if (vehicle == null || !vehicle.isHorizontal()) return false;</span>
+<span class="fc bfc" id="L76" title="All 4 branches covered.">        if (id.equalsIgnoreCase(&quot;A&quot;)) return vehicle.getCol() + vehicle.getLength() &gt; board.getCols();</span>
+<span class="pc bpc" id="L77" title="1 of 4 branches missed.">        if (id.equalsIgnoreCase(&quot;B&quot;)) return vehicle.getCol() + vehicle.getLength() &lt;= 0;</span>
+<span class="nc" id="L78">        return false;</span>
+    }
+
+    public List&lt;String&gt; validMoves() {
+<span class="fc" id="L82">        List&lt;String&gt; moves = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">        for (Auto vehicle : board.getAutos()) {</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">            for (int step = -board.getCols(); step &lt;= board.getCols(); step++) {</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">                if (step == 0) continue;</span>
+<span class="fc" id="L86">                JatekTabla copy = copyJatekTabla();</span>
+<span class="fc" id="L87">                Auto copied = copy.findAuto(vehicle.getId());</span>
+<span class="fc bfc" id="L88" title="All 2 branches covered.">                if (new LepesEllenorzo(copy).move(copied, step)) {</span>
+<span class="fc" id="L89">                    moves.add(vehicle.getId() + &quot; &quot; + step);</span>
+                }
+            }
+<span class="fc" id="L92">        }</span>
+<span class="fc" id="L93">        return moves;</span>
+    }
+
+    public String randomMove() {
+<span class="fc" id="L97">        List&lt;String&gt; moves = validMoves();</span>
+<span class="fc bfc" id="L98" title="All 2 branches covered.">        if (moves.isEmpty()) return null;</span>
+<span class="fc" id="L99">        return moves.get(random.nextInt(moves.size()));</span>
+    }
+
+    private JatekTabla copyJatekTabla() {
+<span class="fc" id="L103">        JatekTabla copy = new JatekTabla(board.getRows(), board.getCols());</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">        for (Auto vehicle : board.getAutos()) {</span>
+<span class="fc" id="L105">            copy.addAuto(new Auto(vehicle.getId(), vehicle.getRow(), vehicle.getCol(),</span>
+<span class="fc" id="L106">                    vehicle.getLength(), vehicle.isHorizontal()));</span>
+<span class="fc" id="L107">        }</span>
+<span class="fc" id="L108">        return copy;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

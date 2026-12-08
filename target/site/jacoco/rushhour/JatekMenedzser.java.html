@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="hu"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>JatekMenedzser.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">csuszopuzzle</a> &gt; <a href="index.source.html" class="el_package">rushhour</a> &gt; <span class="el_source">JatekMenedzser.java</span></div><h1>JatekMenedzser.java</h1><pre class="source lang-java linenums">package rushhour;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.Scanner;
+
+public class JatekMenedzser {
+<span class="fc" id="L9">    private static final Logger log = LoggerFactory.getLogger(JatekMenedzser.class);</span>
+    private final Scanner scanner;
+    private final PalyaFajlKezelo palyaKezelo;
+    private final EredmenyAdatbazis eredmenyek;
+    private final PalyaKirajzolo kirajzolo;
+
+    public JatekMenedzser() {
+<span class="nc" id="L16">        this(new Scanner(System.in), new PalyaFajlKezelo(),</span>
+                new EredmenyAdatbazis(), new PalyaKirajzolo());
+<span class="nc" id="L18">    }</span>
+
+    public JatekMenedzser(Scanner scanner, PalyaFajlKezelo palyaKezelo,
+<span class="fc" id="L21">                          EredmenyAdatbazis eredmenyek, PalyaKirajzolo kirajzolo) {</span>
+<span class="fc" id="L22">        this.scanner = scanner;</span>
+<span class="fc" id="L23">        this.palyaKezelo = palyaKezelo;</span>
+<span class="fc" id="L24">        this.eredmenyek = eredmenyek;</span>
+<span class="fc" id="L25">        this.kirajzolo = kirajzolo;</span>
+<span class="fc" id="L26">    }</span>
+
+    public void start() {
+<span class="fc" id="L29">        System.out.print(&quot;Jatekos neve: &quot;);</span>
+<span class="fc" id="L30">        String nev = scanner.nextLine().trim();</span>
+<span class="fc bfc" id="L31" title="All 2 branches covered.">        if (nev.isBlank()) {</span>
+<span class="fc" id="L32">            nev = &quot;Jatekos&quot;;</span>
+        }
+
+<span class="fc" id="L35">        JatekTabla palya = palyaKezelo.load(&quot;map.txt&quot;);</span>
+<span class="fc" id="L36">        LepesEllenorzo ellenorzo = new LepesEllenorzo(palya);</span>
+<span class="fc" id="L37">        boolean elindult = false;</span>
+
+<span class="fc" id="L39">        System.out.println(&quot;Te vagy az A auto jatekosa, a gep a B autot iranyitja.&quot;);</span>
+<span class="fc" id="L40">        System.out.println(&quot;Barmelyik autot mozgathatod.&quot;);</span>
+<span class="fc" id="L41">        parancsokKiirasa();</span>
+
+        while (true) {
+<span class="fc" id="L44">            kirajzolo.print(palya);</span>
+<span class="fc bfc" id="L45" title="All 2 branches covered.">            if (elindult) {</span>
+<span class="fc" id="L46">                System.out.println(nev + &quot; kovetkezik.&quot;);</span>
+            } else {
+<span class="fc" id="L48">                System.out.println(&quot;A jatek inditasahoz ird be: begin&quot;);</span>
+            }
+<span class="fc" id="L50">            System.out.print(&quot;&gt; &quot;);</span>
+
+<span class="fc bfc" id="L52" title="All 2 branches covered.">            if (!scanner.hasNextLine()) {</span>
+<span class="fc" id="L53">                break;</span>
+            }
+
+<span class="fc" id="L56">            String parancs = scanner.nextLine().trim();</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">            if (parancs.equalsIgnoreCase(&quot;end&quot;)) {</span>
+<span class="fc" id="L58">                break;</span>
+            }
+<span class="fc bfc" id="L60" title="All 2 branches covered.">            if (parancs.equalsIgnoreCase(&quot;help&quot;)) {</span>
+<span class="fc" id="L61">                parancsokKiirasa();</span>
+<span class="fc" id="L62">                continue;</span>
+            }
+<span class="fc bfc" id="L64" title="All 2 branches covered.">            if (parancs.equalsIgnoreCase(&quot;highscore&quot;)) {</span>
+<span class="fc" id="L65">                eredmenyek.printTop();</span>
+<span class="fc" id="L66">                continue;</span>
+            }
+<span class="fc bfc" id="L68" title="All 4 branches covered.">            if (parancs.equalsIgnoreCase(&quot;begin&quot;) || parancs.equalsIgnoreCase(&quot;restart&quot;)) {</span>
+<span class="fc" id="L69">                palya = palyaKezelo.load(&quot;map.txt&quot;);</span>
+<span class="fc" id="L70">                ellenorzo = new LepesEllenorzo(palya);</span>
+<span class="fc" id="L71">                elindult = true;</span>
+<span class="fc" id="L72">                System.out.println(&quot;Uj jatek indult.&quot;);</span>
+<span class="fc" id="L73">                continue;</span>
+            }
+<span class="fc bfc" id="L75" title="All 2 branches covered.">            if (!elindult) {</span>
+<span class="fc" id="L76">                System.out.println(&quot;Eloszor inditsd el a jatekot a begin paranccsal.&quot;);</span>
+<span class="fc" id="L77">                continue;</span>
+            }
+
+<span class="fc" id="L80">            String[] adatok = parancs.split(&quot;\\s+&quot;);</span>
+<span class="pc bpc" id="L81" title="1 of 4 branches missed.">            if (adatok.length &lt; 2 || adatok.length &gt; 3) {</span>
+<span class="fc" id="L82">                System.out.println(&quot;Pelda: A right vagy C up 2&quot;);</span>
+<span class="fc" id="L83">                continue;</span>
+            }
+
+<span class="fc" id="L86">            int tav = 1;</span>
+<span class="fc bfc" id="L87" title="All 2 branches covered.">            if (adatok.length == 3) {</span>
+                try {
+<span class="fc" id="L89">                    tav = Integer.parseInt(adatok[2]);</span>
+<span class="fc" id="L90">                } catch (NumberFormatException exception) {</span>
+<span class="fc" id="L91">                    System.out.println(&quot;A tavolsag pozitiv egesz szam legyen.&quot;);</span>
+<span class="fc" id="L92">                    continue;</span>
+<span class="fc" id="L93">                }</span>
+            }
+
+<span class="fc" id="L96">            Auto auto = palya.findAuto(adatok[0]);</span>
+<span class="fc" id="L97">            int lepes = iranybolLepes(auto, adatok[1], tav);</span>
+<span class="pc bpc" id="L98" title="1 of 4 branches missed.">            if (lepes == 0 || !ellenorzo.move(auto, lepes)) {</span>
+<span class="fc" id="L99">                System.out.println(&quot;Ez a lepes nem szabalyos: akadaly vagy palyaszel.&quot;);</span>
+<span class="fc" id="L100">                continue;</span>
+            }
+
+<span class="fc bfc" id="L103" title="All 2 branches covered.">            if (ellenorizGyoztest(ellenorzo, nev)) {</span>
+<span class="fc" id="L104">                break;</span>
+            }
+
+<span class="fc" id="L107">            String gepLepese = ellenorzo.randomMove();</span>
+<span class="pc bpc" id="L108" title="1 of 2 branches missed.">            if (gepLepese == null) {</span>
+<span class="nc" id="L109">                System.out.println(&quot;A gepnek nincs ervenyes lepese.&quot;);</span>
+<span class="nc" id="L110">                break;</span>
+            }
+<span class="fc" id="L112">            String[] gepAdatok = gepLepese.split(&quot; &quot;);</span>
+<span class="fc" id="L113">            int gepTav = Integer.parseInt(gepAdatok[1]);</span>
+<span class="fc" id="L114">            Auto gepAuto = palya.findAuto(gepAdatok[0]);</span>
+<span class="fc" id="L115">            String gepIrany = iranyNeve(gepAuto, gepTav);</span>
+<span class="fc" id="L116">            ellenorzo.move(gepAuto, gepTav);</span>
+<span class="fc" id="L117">            System.out.println(&quot;A gep lepese: &quot; + gepAuto.getId() + &quot; &quot; + gepIrany</span>
+<span class="fc" id="L118">                    + &quot; &quot; + Math.abs(gepTav));</span>
+
+<span class="pc bpc" id="L120" title="1 of 2 branches missed.">            if (ellenorizGyoztest(ellenorzo, nev)) {</span>
+<span class="nc" id="L121">                break;</span>
+            }
+<span class="fc" id="L123">        }</span>
+
+<span class="fc" id="L125">        log.info(&quot;A jatek veget ert.&quot;);</span>
+<span class="fc" id="L126">        System.out.println(&quot;Koszonjuk a jatekot!&quot;);</span>
+<span class="fc" id="L127">    }</span>
+
+    private int iranybolLepes(Auto auto, String irany, int tav) {
+<span class="pc bpc" id="L130" title="1 of 4 branches missed.">        if (auto == null || tav &lt;= 0) {</span>
+<span class="fc" id="L131">            return 0;</span>
+        }
+<span class="fc bfc" id="L133" title="All 2 branches covered.">        if (auto.isHorizontal()) {</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">            if (irany.equalsIgnoreCase(&quot;right&quot;)) {</span>
+<span class="fc" id="L135">                return tav;</span>
+            }
+<span class="fc bfc" id="L137" title="All 2 branches covered.">            if (irany.equalsIgnoreCase(&quot;left&quot;)) {</span>
+<span class="fc" id="L138">                return -tav;</span>
+            }
+        } else {
+<span class="pc bpc" id="L141" title="1 of 2 branches missed.">            if (irany.equalsIgnoreCase(&quot;down&quot;)) {</span>
+<span class="fc" id="L142">                return tav;</span>
+            }
+<span class="nc bnc" id="L144" title="All 2 branches missed.">            if (irany.equalsIgnoreCase(&quot;up&quot;)) {</span>
+<span class="nc" id="L145">                return -tav;</span>
+            }
+        }
+<span class="fc" id="L148">        return 0;</span>
+    }
+
+    private String iranyNeve(Auto auto, int lepes) {
+<span class="pc bpc" id="L152" title="1 of 2 branches missed.">        if (auto.isHorizontal()) {</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">            if (lepes &gt; 0) {</span>
+<span class="fc" id="L154">                return &quot;right&quot;;</span>
+            }
+<span class="fc" id="L156">            return &quot;left&quot;;</span>
+        }
+<span class="nc bnc" id="L158" title="All 2 branches missed.">        if (lepes &gt; 0) {</span>
+<span class="nc" id="L159">            return &quot;down&quot;;</span>
+        }
+<span class="nc" id="L161">        return &quot;up&quot;;</span>
+    }
+
+    private boolean ellenorizGyoztest(LepesEllenorzo ellenorzo, String nev) {
+<span class="fc bfc" id="L165" title="All 2 branches covered.">        if (ellenorzo.isWin(&quot;A&quot;)) {</span>
+<span class="fc" id="L166">            System.out.println(&quot;Gratulalok, &quot; + nev + &quot; nyert!&quot;);</span>
+<span class="fc" id="L167">            eredmenyek.addWin(nev);</span>
+<span class="fc" id="L168">            return true;</span>
+        }
+<span class="fc bfc" id="L170" title="All 2 branches covered.">        if (ellenorzo.isWin(&quot;B&quot;)) {</span>
+<span class="fc" id="L171">            System.out.println(&quot;A gep nyert.&quot;);</span>
+<span class="fc" id="L172">            eredmenyek.addWin(&quot;Gep&quot;);</span>
+<span class="fc" id="L173">            return true;</span>
+        }
+<span class="fc" id="L175">        return false;</span>
+    }
+
+    private void parancsokKiirasa() {
+<span class="fc" id="L179">        System.out.println(&quot;Parancsok:&quot;);</span>
+<span class="fc" id="L180">        System.out.println(&quot;  begin       - jatek inditasa&quot;);</span>
+<span class="fc" id="L181">        System.out.println(&quot;  A right     - az A auto egy mezovel jobbra&quot;);</span>
+<span class="fc" id="L182">        System.out.println(&quot;  C up 2      - a C auto ket mezovel felfele&quot;);</span>
+<span class="fc" id="L183">        System.out.println(&quot;  restart     - palya ujrakezdese&quot;);</span>
+<span class="fc" id="L184">        System.out.println(&quot;  highscore   - eredmenyek megjelenitese&quot;);</span>
+<span class="fc" id="L185">        System.out.println(&quot;  help        - parancsok listaja&quot;);</span>
+<span class="fc" id="L186">        System.out.println(&quot;  end         - kilepes&quot;);</span>
+<span class="fc" id="L187">        System.out.println(&quot;Iranyok: up, down, left, right&quot;);</span>
+<span class="fc" id="L188">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

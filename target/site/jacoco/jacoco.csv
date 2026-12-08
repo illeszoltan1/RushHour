@@ -1,0 +1,9 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+csuszopuzzle,rushhour,Auto,0,163,5,21,0,25,5,20,0,12
+csuszopuzzle,rushhour,EredmenyAdatbazis,4,97,0,2,1,33,1,7,1,6
+csuszopuzzle,rushhour,Inditas,8,0,0,0,3,0,2,0,2,0
+csuszopuzzle,rushhour,JatekTabla,0,74,0,12,0,17,0,12,0,6
+csuszopuzzle,rushhour,PalyaFajlKezelo,11,177,2,8,1,31,2,8,0,5
+csuszopuzzle,rushhour,JatekMenedzser,34,340,11,47,10,107,10,27,1,7
+csuszopuzzle,rushhour,PalyaKirajzolo,159,3,28,0,23,1,15,1,1,1
+csuszopuzzle,rushhour,LepesEllenorzo,2,369,5,79,1,67,5,46,0,9
